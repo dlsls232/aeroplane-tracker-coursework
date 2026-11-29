@@ -36,10 +36,14 @@ jobs:
       - name: Build PDF and DOCX coursework report
         if: matrix.python-version == '3.13' && success()
         run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-dejavu-core
-          pip install reportlab python-docx
-          python scripts/build_coursework_documents.py
+          if [ -s docs/COURSEWORK_REPORT.pdf ] && [ -s docs/COURSEWORK_REPORT.docx ]; then
+            echo "Published PDF and DOCX already exist; keeping the committed versions."
+          else
+            sudo apt-get update
+            sudo apt-get install -y fonts-dejavu-core
+            pip install reportlab python-docx
+            python scripts/build_coursework_documents.py
+          fi
       - name: Publish PDF and DOCX to repository
         if: matrix.python-version == '3.13' && success() && github.event_name != 'pull_request'
         run: |
