@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   pytest:
@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -31,11 +33,31 @@ jobs:
           pip install -e .
       - name: Run tests and coverage
         run: pytest
+      - name: Build PDF and DOCX coursework report
+        if: matrix.python-version == '3.13' && success()
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+          pip install reportlab python-docx
+          python scripts/build_coursework_documents.py
+      - name: Publish PDF and DOCX to repository
+        if: matrix.python-version == '3.13' && success() && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/COURSEWORK_REPORT.pdf docs/COURSEWORK_REPORT.docx
+          if git diff --cached --quiet; then
+            echo "Coursework documents are already up to date."
+          else
+            git commit -m "Publish generated PDF and DOCX coursework reports"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Build submission source archive
         if: matrix.python-version == '3.13' && success()
         run: |
           mkdir -p dist/package
           git archive HEAD | tar -x -C dist/package
+          cp docs/COURSEWORK_REPORT.pdf docs/COURSEWORK_REPORT.docx dist/package/docs/
           cp -a htmlcov dist/package/htmlcov
           cd dist
           zip -qr aeroplane-tracker-submission.zip package
