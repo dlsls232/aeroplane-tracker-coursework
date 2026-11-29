@@ -42,10 +42,12 @@ pytest
 
 Тесты используют mock HTTP-ответы; живые запросы к внешним API для тестирования не требуются. Финальный локальный прогон подготовленного комплекта: **66 тестов пройдены**, покрытие — **90,36%** (Python 3.13.5, Linux). Порог покрытия в конфигурации — 80%.
 
-GitHub Actions автоматически запускает тесты на Python 3.10, 3.11, 3.12 и 3.13. В успешном запуске Python 3.13 GitHub Actions публикует два артефакта (срок хранения — 30 дней): `aeroplane-tracker-submission-python-3.13` — ZIP с исходным кодом, документацией Markdown и полным HTML-отчётом покрытия; `aeroplane-tracker-coverage-python-3.13` — отдельный полный интерактивный HTML-отчёт покрытия. Скачать их можно в разделе Artifacts конкретного запуска Actions.
+GitHub Actions автоматически запускает тесты на Python 3.10, 3.11, 3.12 и 3.13. В успешном запуске Python 3.13 GitHub Actions публикует два артефакта (срок хранения — 30 дней): `aeroplane-tracker-submission-python-3.13` — ZIP с исходным кодом, документацией Markdown и полным HTML-отчётом покрытия; `aeroplane-tracker-coverage-python-3.13` — отдельный полный интерактивный HTML-отчёт покрытия. Скачать их можно в разделе Artifacts конкретного запуска Actions. Финальный архив также публикуется в GitHub Releases под тегом `v1.0.0`.
 
 ## Документы и отчёты
 
+- [Пояснительная записка (PDF)](docs/COURSEWORK_REPORT.pdf)
+- [Пояснительная записка (DOCX)](docs/COURSEWORK_REPORT.docx)
 - [Пояснительная записка (Markdown)](docs/COURSEWORK_REPORT.md)
 - [Архитектура проекта](docs/ARCHITECTURE.md)
 - [Отчёт о тестировании](docs/TEST_REPORT.md)
