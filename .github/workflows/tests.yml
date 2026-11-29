@@ -31,6 +31,22 @@ jobs:
           pip install -e .
       - name: Run tests and coverage
         run: pytest
+      - name: Build submission source archive
+        if: matrix.python-version == '3.13' && success()
+        run: |
+          mkdir -p dist/package
+          git archive HEAD | tar -x -C dist/package
+          cp -a htmlcov dist/package/htmlcov
+          cd dist
+          zip -qr aeroplane-tracker-submission.zip package
+      - name: Upload submission source archive
+        if: matrix.python-version == '3.13' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeroplane-tracker-submission-python-3.13
+          path: dist/aeroplane-tracker-submission.zip
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload HTML coverage report
         if: matrix.python-version == '3.13' && success()
         uses: actions/upload-artifact@v4
