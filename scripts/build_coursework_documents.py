@@ -8,6 +8,8 @@ from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import cm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, ListFlowable, ListItem,
     Table, TableStyle, Preformatted, PageBreak
@@ -78,12 +80,16 @@ DOCX.parent.mkdir(parents=True, exist_ok=True)
 doc.save(DOCX)
 
 # PDF generation
+font_regular = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+font_bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+pdfmetrics.registerFont(TTFont("DejaVu", font_regular))
+pdfmetrics.registerFont(TTFont("DejaVu-Bold", font_bold))
 styles = getSampleStyleSheet()
-styles.add(ParagraphStyle(name="ReportTitle", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=17, leading=21, alignment=TA_CENTER, spaceAfter=18))
-styles.add(ParagraphStyle(name="H1x", parent=styles["Heading1"], fontSize=15, leading=18, spaceBefore=13, spaceAfter=8, keepWithNext=True))
-styles.add(ParagraphStyle(name="H2x", parent=styles["Heading2"], fontSize=12, leading=15, spaceBefore=10, spaceAfter=6, keepWithNext=True))
-styles.add(ParagraphStyle(name="Bodyx", parent=styles["BodyText"], fontSize=9.5, leading=13, alignment=TA_JUSTIFY, spaceAfter=6))
-styles.add(ParagraphStyle(name="Codex", parent=styles["Code"], fontSize=8, leading=10))
+styles.add(ParagraphStyle(name="ReportTitle", parent=styles["Title"], fontName="DejaVu-Bold", fontSize=17, leading=21, alignment=TA_CENTER, spaceAfter=18))
+styles.add(ParagraphStyle(name="H1x", parent=styles["Heading1"], fontName="DejaVu-Bold", fontSize=15, leading=18, spaceBefore=13, spaceAfter=8, keepWithNext=True))
+styles.add(ParagraphStyle(name="H2x", parent=styles["Heading2"], fontName="DejaVu-Bold", fontSize=12, leading=15, spaceBefore=10, spaceAfter=6, keepWithNext=True))
+styles.add(ParagraphStyle(name="Bodyx", parent=styles["BodyText"], fontName="DejaVu", fontSize=9.5, leading=13, alignment=TA_JUSTIFY, spaceAfter=6))
+styles.add(ParagraphStyle(name="Codex", parent=styles["Code"], fontName="DejaVu", fontSize=8, leading=10))
 story = []
 paragraph = []
 list_items = []
