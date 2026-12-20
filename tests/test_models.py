@@ -7,10 +7,6 @@ def plane(**kwargs):
     data.update(kwargs)
     return Aeroplane(**data)
 
-def test_model_attributes_and_dict_roundtrip():
-    item = plane()
-    assert Aeroplane.from_dict(item.to_dict()) == item
-
 def test_invalid_coordinates_are_rejected():
     with pytest.raises(ValidationError):
         plane(latitude=100)
@@ -84,12 +80,6 @@ def test_comparison_with_non_aeroplane_returns_not_implemented():
 def test_speed_comparison_rejects_other_types():
     with pytest.raises(TypeError):
         plane().faster_than(object())
-
-def test_from_dict_rejects_non_object_and_missing_fields():
-    with pytest.raises(ValidationError):
-        Aeroplane.from_dict([])
-    with pytest.raises(ValidationError):
-        Aeroplane.from_dict({"icao24": "abc123"})
 
 def test_opensky_rejects_missing_country_and_non_boolean_ground_flag():
     valid = ["abc123", "CALL", "Canada", 1, 1, -100.0, 50.0, 9000.0, False, 220.0, 180.0, 0.0, None, 9100.0]

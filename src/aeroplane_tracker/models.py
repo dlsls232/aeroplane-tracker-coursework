@@ -63,20 +63,6 @@ class Aeroplane:
             raise TypeError("Сравнивать можно только объекты Aeroplane")
         return self._comparable(self.velocity) > self._comparable(other.velocity)
 
-    def to_dict(self) -> dict[str, Any]:
-        return {"icao24": self.icao24, "callsign": self.callsign, "origin_country": self.origin_country,
-                "longitude": self.longitude, "latitude": self.latitude, "altitude": self.altitude,
-                "velocity": self.velocity, "on_ground": self.on_ground}
-
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "Aeroplane":
-        if not isinstance(data, dict):
-            raise ValidationError("Запись воздушного судна должна быть JSON-объектом")
-        try:
-            return cls(**data)
-        except TypeError as exc:
-            raise ValidationError(f"Некорректный набор полей воздушного судна: {exc}") from exc
-
     @classmethod
     def from_opensky_state(cls, state: list[Any] | tuple[Any, ...]) -> "Aeroplane":
         if not isinstance(state, (list, tuple)) or len(state) < 14:
