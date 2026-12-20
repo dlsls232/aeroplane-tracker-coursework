@@ -13,9 +13,5 @@ class CountryNotFoundError(AeroplaneTrackerError):
     """Страна не найдена в геокодере."""
 
 
-class StorageError(AeroplaneTrackerError):
-    """Ошибка чтения, проверки или записи хранилища."""
-
-
 class ValidationError(AeroplaneTrackerError, ValueError):
     """Некорректные данные модели."""
