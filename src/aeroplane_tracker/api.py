@@ -23,7 +23,8 @@ class AeroplaneAPI(BaseAPI):
     OPENSKY_URL = "https://opensky-network.org/api/states/all"
 
     def __init__(self, session: Session | None = None, timeout: int = 20,
-                 user_agent: str = "AeroplaneTrackerCoursework/1.0 (educational project)") -> None:
+                 user_agent: str = "AeroplaneTrackerCoursework/1.0 (educational project)",
+                 token_manager: OpenSkyTokenManager | None = None) -> None:
         if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or timeout <= 0:
             raise ValueError("Тайм-аут должен быть положительным числом")
         if not isinstance(user_agent, str) or not user_agent.strip():
