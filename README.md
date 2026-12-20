@@ -21,6 +21,7 @@ Germany, France, Poland, Austria, Italy, Spain, Netherlands, Belgium, Switzerlan
 ```text
 .
 ├── src/aeroplane_tracker/
+│   ├── __main__.py
 │   ├── abstract.py
 │   ├── api.py
 │   ├── auth.py
