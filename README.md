@@ -24,15 +24,12 @@ Germany, France, Poland, Austria, Italy, Spain, Netherlands, Belgium, Switzerlan
 │   ├── abstract.py
 │   ├── api.py
 │   ├── auth.py
-│   ├── cli.py
 │   ├── collector.py
 │   ├── database.py
 │   ├── db_cli.py
 │   ├── db_manager.py
-│   ├── exceptions.py
+│   └── exceptions.py
 │   ├── models.py
-│   ├── services.py
-│   └── storage.py
 ├── tests/
 ├── docs/POSTGRESQL_SCHEMA.md
 ├── .env.example
