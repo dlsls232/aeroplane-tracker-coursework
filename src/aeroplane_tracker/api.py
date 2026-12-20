@@ -2,12 +2,16 @@
 
 from math import isfinite
 from typing import Any
+import os
+
+from dotenv import load_dotenv
 
 import requests
 import time
 from requests import Session
 
 from .abstract import BaseAPI
+from .auth import OpenSkyTokenManager
 from .exceptions import APIError, CountryNotFoundError
 from .models import Aeroplane
 
@@ -26,6 +30,14 @@ class AeroplaneAPI(BaseAPI):
             raise ValueError("User-Agent не должен быть пустым")
         self.session = session if session is not None else requests.Session()
         self.timeout = timeout
+        load_dotenv()
+        client_id = os.getenv('OPENSKY_CLIENT_ID')
+        client_secret = os.getenv('OPENSKY_CLIENT_SECRET')
+        self.token_manager = token_manager
+        if self.token_manager is None and client_id and client_secret:
+            self.token_manager = OpenSkyTokenManager(
+                client_id, client_secret, session=self.session, timeout=timeout
+            )
         self._country_bounds_cache: dict[str, tuple[float, float, float, float]] = {}
         self._last_nominatim_request = 0.0
         self.session.headers.update({"User-Agent": user_agent, "Accept": "application/json"})
@@ -80,8 +92,20 @@ class AeroplaneAPI(BaseAPI):
     def get_aircraft_states(self, bounds: tuple[float, float, float, float]) -> dict[str, Any]:
         south, north, west, east = self._validate_bounds(bounds)
         try:
-            response = self.session.get(self.OPENSKY_URL,
-                params={"lamin": south, "lamax": north, "lomin": west, "lomax": east}, timeout=self.timeout)
+            request_args = {
+                "params": {"lamin": south, "lamax": north, "lomin": west, "lomax": east},
+                "timeout": self.timeout,
+            }
+            if self.token_manager is not None:
+                request_args["headers"] = {
+                    "Authorization": f"Bearer {self.token_manager.get_token()}"
+                }
+            response = self.session.get(self.OPENSKY_URL, **request_args)
+            if self.token_manager is not None and getattr(response, "status_code", 200) == 401:
+                request_args["headers"] = {
+                    "Authorization": f"Bearer {self.token_manager.get_token(force_refresh=True)}"
+                }
+                response = self.session.get(self.OPENSKY_URL, **request_args)
             response.raise_for_status()
             payload = response.json()
         except (requests.RequestException, ValueError) as exc:
