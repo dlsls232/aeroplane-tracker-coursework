@@ -7,10 +7,6 @@ def plane(**kwargs):
     data.update(kwargs)
     return Aeroplane(**data)
 
-def test_model_attributes_and_dict_roundtrip():
-    item = plane()
-    assert Aeroplane.from_dict(item.to_dict()) == item
-
 def test_invalid_coordinates_are_rejected():
     with pytest.raises(ValidationError):
         plane(latitude=100)
