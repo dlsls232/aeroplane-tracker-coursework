@@ -1,4 +1,4 @@
-"""Абстрактные контракты для API-клиентов и хранилищ."""
+"""Абстрактный контракт для API-клиента."""
 
 from abc import ABC, abstractmethod
 from typing import Any
