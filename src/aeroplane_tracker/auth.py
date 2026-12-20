@@ -41,8 +41,11 @@ class OpenSkyTokenManager:
         try:
             response = self.session.post(
                 self.TOKEN_URL,
-                data={"grant_type": "client_credentials"},
-                auth=(self.client_id, self.client_secret),
+                data={
+                    "grant_type": "client_credentials",
+                    "client_id": self.client_id,
+                    "client_secret": self.client_secret,
+                },
                 timeout=self.timeout,
             )
             response.raise_for_status()
