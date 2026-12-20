@@ -29,8 +29,8 @@ Germany, France, Poland, Austria, Italy, Spain, Netherlands, Belgium, Switzerlan
 │   ├── database.py
 │   ├── db_cli.py
 │   ├── db_manager.py
-│   └── exceptions.py
-│   ├── models.py
+│   ├── exceptions.py
+│   └── models.py
 ├── tests/
 ├── docs/POSTGRESQL_SCHEMA.md
 ├── .env.example
